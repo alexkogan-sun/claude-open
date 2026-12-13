@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Open in Claude</title>
+<style>body{font:15px -apple-system,system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:0 20px;color:#222}a{display:inline-block;padding:10px 16px;border:1px solid #D97757;color:#D97757;text-decoration:none}p{color:#666}</style>
+</head><body>
+<p id="m">Opening the session in Claude Desktop…</p>
+<p><a id="l" href="#" hidden>Open in Claude</a></p>
+<p>Works on the Mac with Claude Desktop installed. If nothing happens, tap the button.</p>
+<script>
+(function(){
+  var s = new URLSearchParams(location.search).get("s") || "";
+  var m = document.getElementById("m"), l = document.getElementById("l");
+  if (!/^local_[A-Za-z0-9-]{1,64}$/.test(s)) { m.textContent = "No valid session id in this link."; return; }
+  var u = "claude://code/continue?session=" + s;
+  l.href = u; l.hidden = false;
+  location.href = u;
+})();
+</script>
+</body></html>
