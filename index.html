@@ -3,19 +3,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>Open in Claude</title>
+<title>Open in Claude or Grok Bot</title>
 <style>body{font:15px -apple-system,system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:0 20px;color:#222}a{display:inline-block;padding:10px 16px;border:1px solid #D97757;color:#D97757;text-decoration:none}p{color:#666}</style>
 </head><body>
-<p id="m">Opening the session in Claude Desktop…</p>
-<p><a id="l" href="#" hidden>Open in Claude</a></p>
+<p id="m">Opening…</p>
+<p><a id="l" href="#" hidden>Open</a></p>
 <p id="c" hidden>You can close this tab.</p>
-<p>Works on the Mac with Claude Desktop installed. If nothing happens, tap the button.</p>
+<p>Works on a device with Claude Desktop (sessions) or the Grok Bot app (bot chats) installed. If nothing happens, tap the button.</p>
 <script>
 (function(){
-  var s = new URLSearchParams(location.search).get("s") || "";
+  var q = new URLSearchParams(location.search);
+  var s = q.get("s") || "", g = q.get("g") || "";
   var m = document.getElementById("m"), l = document.getElementById("l");
-  if (!/^local_[A-Za-z0-9-]{1,64}$/.test(s)) { m.textContent = "No valid session id in this link."; return; }
-  var u = "claude://code/continue?session=" + s;
+  var u = "";
+  if (/^local_[A-Za-z0-9-]{1,64}$/.test(s)) { u = "claude://code/continue?session=" + s; l.textContent = "Open in Claude"; m.textContent = "Opening the session in Claude Desktop…"; }
+  else if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(g)) { u = "grokbot://app/v1/agent?id=" + g; l.textContent = "Open in Grok Bot"; m.textContent = "Opening the chat in Grok Bot…"; }
+  else { m.textContent = "No valid session or bot id in this link."; return; }
   l.href = u; l.hidden = false;
   location.href = u;
   setTimeout(function(){ try { window.close(); } catch (e) {} }, 1200);
