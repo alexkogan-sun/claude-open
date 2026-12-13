@@ -8,6 +8,7 @@
 </head><body>
 <p id="m">Opening the session in Claude Desktop…</p>
 <p><a id="l" href="#" hidden>Open in Claude</a></p>
+<p id="c" hidden>You can close this tab.</p>
 <p>Works on the Mac with Claude Desktop installed. If nothing happens, tap the button.</p>
 <script>
 (function(){
@@ -17,6 +18,8 @@
   var u = "claude://code/continue?session=" + s;
   l.href = u; l.hidden = false;
   location.href = u;
+  setTimeout(function(){ try { window.close(); } catch (e) {} }, 1200);
+  setTimeout(function(){ if (!window.closed) document.getElementById("c").hidden = false; }, 2200);
 })();
 </script>
 </body></html>
